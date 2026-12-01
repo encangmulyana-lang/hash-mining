@@ -305,6 +305,16 @@
       $("stBlocks").textContent = fmtInt(s.blocksMined);
       $("netDot").className = "dot";
       $("netStatus").textContent = t("netOk");
+      // Visual saja: isi ring gauge hero + kilau angka saat nilai berubah.
+      const arc = $("gaugeArc");
+      if (arc) {
+        const frac = Math.min(1, Math.max(0.04, Number(s.totalHashrate || 0) / 4000));
+        arc.style.strokeDashoffset = (527.79 * (1 - frac)).toFixed(1);
+      }
+      ["stMiners", "stHashrate", "stEarned", "stBlocks"].forEach((id) => {
+        const el = $(id);
+        if (el) { el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+      });
     } catch (e) {
       $("netDot").className = "dot off";
       $("netStatus").textContent = t("netFail");
