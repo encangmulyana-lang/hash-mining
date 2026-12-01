@@ -154,8 +154,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   90%, 100% { transform: translateX(380px); }
 }
 
-/* Scene: partikel hex naik + HP berisi gauge + pantulan emas. */
-.scene { position: relative; overflow: hidden; padding: 14px 0 4px; }
+/* Scene: partikel hex naik + HP berisi gauge + pantulan emas + Goldi di bawah HP. */
+.scene { position: relative; overflow: hidden; padding: 14px 0 62px; }
 .scene::after {
   content: ""; position: absolute; left: 50%; bottom: -8px;
   width: 280px; height: 44px; transform: translateX(-50%);
@@ -446,6 +446,113 @@ tbody td[colspan="3"] { text-align: center; }
 .legend-item b { color: var(--gold-bright); font-variant-numeric: tabular-nums; }
 
 footer { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+
+/* ============ GOLDI — karakter miner emas (SVG murni) ============ */
+.goldi {
+  position: absolute; left: 50%; bottom: 0; z-index: 2;
+  width: 58px; transform: translateX(-50%); pointer-events: none;
+}
+.goldi svg { display: block; width: 58px; height: auto; animation: goldiBob 2.6s ease-in-out infinite; }
+@keyframes goldiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.goldi .goldi-core { animation: goldiCore 1.8s ease-in-out infinite; }
+@keyframes goldiCore { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.goldi.celebrate svg { animation: goldiJump 0.55s ease-in-out 4; }
+@keyframes goldiJump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-16px) scale(0.96, 1.05); }
+  70% { transform: translateY(0) scale(1.05, 0.94); }
+}
+
+/* ============ DEMO MINING INTERAKTIF (hero) ============ */
+.demo {
+  margin-top: 20px; text-align: left;
+  background: linear-gradient(180deg, var(--surface) 0%, #120e08 100%);
+  border: 1px solid rgba(245, 197, 66, 0.5); border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.demo-head { display: flex; align-items: center; gap: 10px; }
+.demo-pill {
+  background: var(--gold-grad); color: #231a05; font-weight: 800; font-size: 11px;
+  letter-spacing: 0.12em; padding: 4px 8px; border-radius: 6px; flex-shrink: 0;
+}
+.demo-title { font-weight: 800; font-size: 16px; color: var(--gold-bright); }
+.demo-desc { margin: 10px 0 12px; font-size: 14px; color: var(--muted); }
+.btn-demo {
+  background: var(--gold-grad); color: #231a05; width: 100%;
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.35);
+}
+.btn-demo.running {
+  background: transparent; color: var(--gold-bright);
+  border: 1px solid rgba(245, 197, 66, 0.5); box-shadow: none; animation: none;
+}
+.demo-live { margin-top: 14px; }
+.demo-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 5px 0; font-size: 14px; border-bottom: 1px solid var(--border-soft);
+}
+.demo-row:last-of-type { border-bottom: 0; }
+.demo-k { color: var(--muted); }
+.demo-v { font-weight: 700; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.demo-bar {
+  height: 8px; background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: 5px; overflow: hidden; margin-top: 10px;
+}
+.demo-bar > div { height: 100%; background: var(--gold-grad); width: 100%; border-radius: 5px; }
+.demo-status { margin-top: 8px; font-size: 13px; color: var(--gold); min-height: 20px; font-variant-numeric: tabular-nums; }
+.demo-result { margin-top: 12px; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.demo-result.found {
+  background: linear-gradient(135deg, rgba(245, 197, 66, 0.28), rgba(245, 158, 11, 0.12));
+  border: 1px solid var(--gold); color: var(--gold-bright);
+  animation: foundFlash 0.8s ease-out 2;
+}
+@keyframes foundFlash {
+  0% { box-shadow: 0 0 0 rgba(245, 197, 66, 0); }
+  50% { box-shadow: 0 0 34px rgba(245, 197, 66, 0.65); }
+  100% { box-shadow: 0 0 0 rgba(245, 197, 66, 0); }
+}
+.demo-result.missed { background: var(--surface2); border: 1px solid var(--border-soft); color: var(--muted); }
+.demo-found-title { font-weight: 800; letter-spacing: 0.06em; font-size: 15px; }
+.demo-found-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; word-break: break-all; margin-top: 6px; color: #fff8e1;
+}
+.demo-found-note, .demo-missed-note { margin-top: 6px; font-size: 13px; }
+
+/* ============ RANTAI BLOK — visual hidup ============ */
+.chain-strip {
+  margin: 16px -16px 0; padding: 16px;
+  border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+  background: rgba(245, 197, 66, 0.03);
+}
+.chain-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.chain-title { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.chain-note { font-size: 12px; color: var(--muted); text-align: right; }
+.chain { position: relative; display: flex; gap: 8px; }
+.chain::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+  background: linear-gradient(90deg, rgba(245, 197, 66, 0.35), rgba(245, 197, 66, 0.12));
+  transform: translateY(-50%);
+}
+.chain-slot {
+  position: relative; flex: 1; aspect-ratio: 1 / 0.82; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.chain-slot.filled { background: var(--gold-grad); color: #231a05; box-shadow: 0 0 14px rgba(245, 197, 66, 0.3); }
+.chain-slot.empty { border: 1.5px dashed rgba(245, 197, 66, 0.4); color: var(--muted); background: rgba(245, 197, 66, 0.03); }
+.chain-slot.just-mined { animation: blockPop 0.9s ease-out 2; }
+@keyframes blockPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); box-shadow: 0 0 26px rgba(245, 197, 66, 0.8); }
+  100% { transform: scale(1); }
+}
+
+/* ============ HOW — Goldi sebagai pemandu ============ */
+.how-guide { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 14px; font-weight: 700; color: var(--gold-bright); }
+.goldi-mini { width: 42px; flex-shrink: 0; }
+.goldi-mini svg { display: block; width: 42px; height: auto; animation: goldiBob 2.6s ease-in-out infinite; }
+.goldi-mini .goldi-core { animation: goldiCore 1.8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

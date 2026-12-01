@@ -47,6 +47,15 @@
       blockReward: "hadiah 50 HASH/blok", noMiners: "Belum ada miner.",
       nextBlock: "Blok berikutnya", freeBadge: "RIG GRATIS · 100 TH/s",
       netOk: "Terhubung ke backend", netFail: "Backend tidak terjangkau",
+      demoTitle: "Coba Mining — Demo",
+      demoDesc: "Tanpa wallet, tanpa hadiah: perangkatmu mencoba puzzle SHA-256 sungguhan selama 10 detik. Cuma bukti kerja.",
+      demoStart: "Coba Mining 10 Detik", demoStop: "Berhenti", demoRetry: "Coba Lagi (10 Detik)",
+      demoSearching: "Mencari proof 20-bit…", demoFound: "PROOF DITEMUKAN!",
+      demoFoundNote: "Hash {d}… diawali 00000 — proof asli dari perangkatmu. Di mining sungguhan, proof seperti ini dikirim ke server.",
+      demoMissed: "Belum ketemu — {n} hash dicoba dalam 10 detik. Proof 20-bit butuh ~1 juta percobaan rata-rata.",
+      demoHashes: "hash dicoba", demoLastHash: "hash terakhir dicek", demoRate: "Kecepatan", demoSec: "dtk",
+      chainTitle: "Rantai blok", chainEmpty: "Belum ada blok — rantai mulai saat miner pertama online.",
+      howGuide: "Ikuti Goldi — 4 langkah saja.",
     },
     en: {
       connect: "Connect Wallet", previewTag: "PREVIEW",
@@ -83,6 +92,15 @@
       blockReward: "50 HASH/block reward", noMiners: "No miners yet.",
       nextBlock: "Next block", freeBadge: "FREE RIG · 100 TH/s",
       netOk: "Connected to backend", netFail: "Backend unreachable",
+      demoTitle: "Try Mining — Demo",
+      demoDesc: "No wallet, no reward: your device tries a real SHA-256 puzzle for 10 seconds. Just proof of work.",
+      demoStart: "Try Mining — 10 Seconds", demoStop: "Stop", demoRetry: "Try Again (10 Seconds)",
+      demoSearching: "Hunting a 20-bit proof…", demoFound: "PROOF FOUND!",
+      demoFoundNote: "Hash {d}… starts with 00000 — a real proof from your device. In real mining, a proof like this goes to the server.",
+      demoMissed: "Not found — {n} hashes tried in 10 seconds. A 20-bit proof takes ~1 million tries on average.",
+      demoHashes: "hashes tried", demoLastHash: "last hash checked", demoRate: "Speed", demoSec: "s",
+      chainTitle: "Block chain", chainEmpty: "No blocks yet — the chain starts when the first miner comes online.",
+      howGuide: "Follow Goldi — just 4 steps.",
     },
     ja: {
       connect: "ウォレット接続", previewTag: "プレビュー",
@@ -119,6 +137,15 @@
       blockReward: "50 HASH/ブロック報酬", noMiners: "マイナーはまだいません。",
       nextBlock: "次のブロック", freeBadge: "無料リグ · 100 TH/s",
       netOk: "バックエンドに接続済み", netFail: "バックエンドに到達できません",
+      demoTitle: "マイニングを試す — デモ",
+      demoDesc: "ウォレット不要、報酬なし。デバイスが本物のSHA-256パズルに10秒間挑戦します。作業の証明だけ。",
+      demoStart: "10秒マイニングを試す", demoStop: "停止", demoRetry: "もう一度試す（10秒）",
+      demoSearching: "20ビットのプルーフを探しています…", demoFound: "プルーフ発見！",
+      demoFoundNote: "ハッシュ {d}… は00000で始まる — あなたのデバイスによる本物のプルーフです。本番のマイニングでは、このようなプルーフがサーバーに送られます。",
+      demoMissed: "見つかりませんでした — 10秒で{n}ハッシュを試行。20ビットのプルーフは平均約100万回の試行が必要です。",
+      demoHashes: "試行ハッシュ数", demoLastHash: "最後に確認したハッシュ", demoRate: "速度", demoSec: "秒",
+      chainTitle: "ブロックチェーン", chainEmpty: "まだブロックはありません — 最初のマイナーがオンラインになるとチェーンが始まります。",
+      howGuide: "ゴールディについてきて — 4ステップだけ。",
     },
     zh: {
       connect: "连接钱包", previewTag: "预览",
@@ -155,6 +182,15 @@
       blockReward: "每区块奖励 50 HASH", noMiners: "暂无矿工。",
       nextBlock: "下一个区块", freeBadge: "免费矿机 · 100 TH/s",
       netOk: "已连接后端", netFail: "无法连接后端",
+      demoTitle: "试试挖矿——演示",
+      demoDesc: "无需钱包，没有奖励：你的设备用 10 秒尝试一个真实的 SHA-256 谜题。只是工作证明。",
+      demoStart: "试挖 10 秒", demoStop: "停止", demoRetry: "再试一次（10 秒）",
+      demoSearching: "正在寻找 20 位证明…", demoFound: "找到证明！",
+      demoFoundNote: "哈希 {d}… 以 00000 开头——是你设备算出的真实证明。在真实挖矿中，这样的证明会发送到服务器。",
+      demoMissed: "没有找到——10 秒内尝试了 {n} 个哈希。20 位证明平均需要约 100 万次尝试。",
+      demoHashes: "已尝试哈希", demoLastHash: "上次检查的哈希", demoRate: "速度", demoSec: "秒",
+      chainTitle: "区块链接", chainEmpty: "暂无区块——第一位矿工上线后，链条开始。",
+      howGuide: "跟着 Goldi 走——只需 4 步。",
     },
     ko: {
       connect: "지갑 연결", previewTag: "미리보기",
@@ -191,6 +227,15 @@
       blockReward: "블록당 50 HASH 보상", noMiners: "아직 채굴자가 없습니다.",
       nextBlock: "다음 블록", freeBadge: "무료 리그 · 100 TH/s",
       netOk: "백엔드에 연결됨", netFail: "백엔드에 연결할 수 없음",
+      demoTitle: "채굴 체험 — 데모",
+      demoDesc: "지갑도 보상도 없습니다. 기기가 10초 동안 진짜 SHA-256 퍼즐에 도전합니다. 작업 증명만으로 충분합니다.",
+      demoStart: "10초 채굴 체험", demoStop: "중지", demoRetry: "다시 시도 (10초)",
+      demoSearching: "20비트 증명을 찾는 중…", demoFound: "증명 발견!",
+      demoFoundNote: "해시 {d}…는 00000으로 시작합니다 — 당신 기기가 만든 진짜 증명입니다. 실제 채굴에서는 이런 증명이 서버로 전송됩니다.",
+      demoMissed: "찾지 못했습니다 — 10초 동안 {n}개의 해시를 시도했습니다. 20비트 증명은 평균 약 100만 번의 시도가 필요합니다.",
+      demoHashes: "시도한 해시", demoLastHash: "마지막으로 확인한 해시", demoRate: "속도", demoSec: "초",
+      chainTitle: "블록 체인", chainEmpty: "아직 블록이 없습니다 — 첫 채굴자가 온라인이 되면 체인이 시작됩니다.",
+      howGuide: "Goldi를 따라오세요 — 단 4단계.",
     },
   };
 
@@ -208,6 +253,7 @@
     if (sel) sel.value = lang;
     try { localStorage.setItem("hash-lang", lang); } catch (e) { /* abaikan */ }
     renderStatic();
+    renderDemoStatic();
   }
 
   // ---------------- util ----------------
@@ -275,6 +321,7 @@
     $("stBlockSub").textContent = t("blockReward");
     $("claimNote").textContent = MHASH_ADDRESS ? t("claimReady") : t("claimNoContract");
     $("claimBtn").disabled = !MHASH_ADDRESS || !address;
+    renderChain(lastBlocksMined < 0 ? 0 : lastBlocksMined);
     renderMine();
   }
 
@@ -327,6 +374,7 @@
       $("stHashrate").textContent = fmtInt(s.totalHashrate);
       $("stEarned").textContent = fmtHash(BigInt(s.totalEarnedWei || "0"));
       $("stBlocks").textContent = fmtInt(s.blocksMined);
+      renderChain(Number(s.blocksMined || 0));
       lastBlockAtMs = Number(s.lastBlockAt || 0);
       renderBlockTimer();
       $("netDot").className = "dot";
@@ -461,6 +509,7 @@
 
   function startMining() {
     if (!address) return;
+    stopDemo(); // mining sungguhan mengambil alih
     mining = true;
     lastAcceptedAt = 0;
     mineCycle();
@@ -475,9 +524,184 @@
     renderMine();
   }
 
+  // ---------------- demo mining (interaktif, tanpa wallet) ----------------
+  // Demo memakai worker SHA-256 yang SAMA dengan mining sungguhan, tapi
+  // challenge-nya lokal (acak, tidak pernah dikirim ke server) dan tidak
+  // ada yang di-submit / di-mint / diklaim. Murni sandbox bukti kerja.
+  let demoWorker = null;
+  let demoRunning = false;
+  let demoChallenge = "";
+  let demoEndsAt = 0;
+  let demoHashes = 0;
+  let demoRounds = 0;
+  let demoFoundCount = 0;
+  let demoTickInt = null;
+  let lastBlocksMined = -1;
+
+  function demoRandomHex(n) {
+    const b = new Uint8Array(n);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+    else for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256);
+    return Array.from(b).map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+
+  function renderDemoStatic() {
+    const btn = $("demoBtn");
+    if (!btn) return;
+    btn.textContent = demoRunning ? t("demoStop") : (demoRounds > 0 || demoFoundCount > 0 ? t("demoRetry") : t("demoStart"));
+    btn.classList.toggle("running", demoRunning);
+  }
+
+  function ensureDemoWorker() {
+    if (demoWorker) return demoWorker;
+    demoWorker = new Worker("miner-worker.js", { type: "module" });
+    demoWorker.onmessage = (e) => {
+      const d = e.data || {};
+      if (!demoRunning) return;
+      if (d.type === "progress") {
+        demoHashes = d.hashes;
+        $("demoAttempts").textContent = fmtInt(d.hashes);
+        $("demoRateEl").textContent = fmtInt(d.hashrate) + " H/s";
+        // Hash terakhir yang dicek — dihitung ulang di main thread dari
+        // nonce yang baru dicoba (nyata, bukan animasi palsu).
+        try {
+          if (window.__proofDigest) {
+            $("demoHash").textContent = window.__proofDigest(demoChallenge, Math.max(0, d.hashes - 1)).slice(0, 12) + "…";
+          }
+        } catch (err) { /* abaikan */ }
+      } else if (d.type === "found") {
+        demoProofFound(d.solution, d.hashes, d.ms);
+      }
+    };
+    demoWorker.onerror = () => stopDemo();
+    return demoWorker;
+  }
+
+  function demoTick() {
+    if (!demoRunning) return;
+    const remain = demoEndsAt - Date.now();
+    if (remain <= 0) {
+      finishDemoRound(false);
+      return;
+    }
+    $("demoBar").style.width = Math.max(0, (remain / 10000) * 100) + "%";
+    $("demoStatus").textContent = t("demoSearching") + " " + Math.ceil(remain / 1000) + " " + t("demoSec");
+  }
+
+  function startDemo() {
+    if (demoRunning) return;
+    demoChallenge = "demo-" + demoRandomHex(8);
+    demoHashes = 0;
+    demoRunning = true;
+    demoEndsAt = Date.now() + 10000;
+    $("demoLive").hidden = false;
+    $("demoResult").hidden = true;
+    $("demoResult").className = "demo-result";
+    $("demoAttempts").textContent = "0";
+    $("demoRateEl").textContent = "—";
+    $("demoHash").textContent = demoChallenge.slice(0, 12) + "…";
+    $("demoBar").style.width = "100%";
+    renderDemoStatic();
+    ensureDemoWorker().postMessage({ type: "start", challenge: demoChallenge });
+    if (demoTickInt) clearInterval(demoTickInt);
+    demoTickInt = setInterval(demoTick, 100);
+    demoTick();
+  }
+
+  function stopDemo() {
+    if (!demoRunning && !demoTickInt) { renderDemoStatic(); return; }
+    demoRunning = false;
+    if (demoTickInt) { clearInterval(demoTickInt); demoTickInt = null; }
+    if (demoWorker) demoWorker.postMessage({ type: "stop" });
+    $("demoStatus").textContent = "";
+    renderDemoStatic();
+  }
+
+  function finishDemoRound(found) {
+    if (found) return; // jalur proof ditangani demoProofFound
+    stopDemo();
+    demoRounds++;
+    const res = $("demoResult");
+    res.className = "demo-result missed";
+    res.hidden = false;
+    res.innerHTML = "";
+    const note = document.createElement("div");
+    note.className = "demo-missed-note";
+    note.textContent = t("demoMissed").replace("{n}", fmtInt(demoHashes));
+    res.appendChild(note);
+    renderDemoStatic();
+  }
+
+  function demoProofFound(solution, hashes, ms) {
+    // Rayakan HANYA proof asli: verifikasi digest di main thread dulu.
+    let digest = "";
+    try {
+      if (window.__proofDigest) digest = window.__proofDigest(demoChallenge, solution);
+    } catch (e) { /* abaikan */ }
+    if (!digest || !digest.startsWith("00000")) return;
+    demoFoundCount++;
+    stopDemo();
+    demoRounds++;
+    const res = $("demoResult");
+    res.className = "demo-result found";
+    res.hidden = false;
+    res.innerHTML = "";
+    const title = document.createElement("div");
+    title.className = "demo-found-title";
+    title.textContent = t("demoFound");
+    const hash = document.createElement("div");
+    hash.className = "demo-found-hash";
+    hash.textContent = digest.slice(0, 20) + "…";
+    const meta = document.createElement("div");
+    meta.className = "demo-found-note";
+    meta.textContent = "nonce " + solution + " · " + fmtInt(hashes) + " " + t("demoHashes") + " · " + (ms / 1000).toFixed(1) + " " + t("demoSec");
+    const note = document.createElement("div");
+    note.className = "demo-found-note";
+    note.textContent = t("demoFoundNote").replace("{d}", digest.slice(0, 12));
+    res.append(title, hash, meta, note);
+    // Goldi merayakan.
+    const g = $("goldi");
+    if (g) {
+      g.classList.remove("celebrate");
+      void g.offsetWidth;
+      g.classList.add("celebrate");
+      setTimeout(() => g.classList.remove("celebrate"), 3400);
+    }
+    renderDemoStatic();
+  }
+
+  // Jalur uji (dipakai Playwright): challenge demo saat ini + handler proof
+  // yang SELALU memverifikasi digest — tidak bisa dipakai memalsukan proof.
+  window.__hashDemo = {
+    challenge: () => demoChallenge,
+    found: (solution, hashes, ms) => demoProofFound(solution, hashes, ms || 0),
+  };
+
+  // ---------------- rantai blok (visual hidup) ----------------
+  function renderChain(total) {
+    const box = $("chainSlots");
+    if (!box) return;
+    const N = 5;
+    const start = Math.max(1, total - N + 1);
+    const increased = lastBlocksMined >= 0 && total > lastBlocksMined;
+    let html = "";
+    for (let i = 0; i < N; i++) {
+      const num = start + i;
+      if (num <= total) {
+        html += '<div class="chain-slot filled' + (increased && num === total ? " just-mined" : "") + '">#' + num + "</div>";
+      } else {
+        html += '<div class="chain-slot empty">?</div>';
+      }
+    }
+    box.innerHTML = html;
+    $("chainNote").textContent = total === 0 ? t("chainEmpty") : "";
+    lastBlocksMined = total;
+  }
+
   // ---------------- wallet + klaim ----------------
   async function connect() {
     try {
+      stopDemo(); // mining sungguhan mengambil alih
       if (!window.ethereum) {
         showError(t("needWallet"));
         return;
@@ -541,6 +765,16 @@
     $("connectBtn2").addEventListener("click", connect);
     $("mineBtn").addEventListener("click", () => (mining ? stopMining() : startMining()));
     $("claimBtn").addEventListener("click", claim);
+    $("demoBtn").addEventListener("click", () => (demoRunning ? stopDemo() : startDemo()));
+    // Demo berhenti bersih saat pengunjung scroll menjauh dari hero…
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (demoRunning && entries[0] && !entries[0].isIntersecting) stopDemo();
+      }, { threshold: 0 });
+      io.observe($("demoPanel"));
+    }
+    // …atau saat tab disembunyikan.
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopDemo(); });
     refreshStats();
     refreshLeaderboard();
     setInterval(refreshStats, 10000);

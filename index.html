@@ -74,9 +74,41 @@
           <div class="status-line"><span class="dot" id="netDot"></span><span id="netStatus">—</span></div>
         </div>
       </div>
+      <div class="goldi" id="goldi" aria-hidden="true"><svg viewBox="0 0 80 96" role="img" aria-label="Goldi si penambang">
+<defs><linearGradient id="goldiGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f5c542"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+<rect x="64" y="10" width="5" height="42" rx="2.5" fill="#8a6410" transform="rotate(32 66 31)"/>
+<path d="M54 20 Q66 4 80 18" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"/>
+<rect x="6" y="46" width="9" height="18" rx="4.5" fill="#f5c542" transform="rotate(14 10 55)"/>
+<rect x="65" y="46" width="9" height="18" rx="4.5" fill="#f5c542" transform="rotate(-14 69 55)"/>
+<rect x="24" y="78" width="10" height="9" rx="4" fill="#c8931a"/>
+<rect x="46" y="78" width="10" height="9" rx="4" fill="#c8931a"/>
+<rect x="14" y="30" width="52" height="48" rx="14" fill="url(#goldiGrad)" stroke="#8a6410" stroke-width="1.5"/>
+<rect x="33" y="24" width="14" height="8" rx="3" fill="#5c4210"/>
+<circle cx="40" cy="21" r="9" fill="rgba(255,248,225,0.25)"/>
+<circle cx="40" cy="21" r="5.5" fill="#fff8e1"/>
+<circle cx="30" cy="50" r="4.5" fill="#231a05"/>
+<circle cx="50" cy="50" r="4.5" fill="#231a05"/>
+<circle cx="31.5" cy="48.5" r="1.5" fill="#fff8e1"/>
+<circle cx="51.5" cy="48.5" r="1.5" fill="#fff8e1"/>
+<path d="M32 59 Q40 65 48 59" fill="none" stroke="#5c4210" stroke-width="2.5" stroke-linecap="round"/>
+<circle class="goldi-core" cx="40" cy="70" r="6.5" fill="#fff3c4"/>
+</svg></div>
     </div>
     <h1 data-i18n="heroTitle">Mining dari perangkatmu. Dibayar HASH.</h1>
     <p data-i18n="heroSub">HP atau laptop biasa ikut: perangkat membuktikan kerja (puzzle SHA-256 di browser), dibayar mHASH yang bisa diklaim on-chain. Bukan staking — bayar kerja.</p>
+    <div class="demo" id="demoPanel">
+      <div class="demo-head"><span class="demo-pill">DEMO</span><span class="demo-title" data-i18n="demoTitle">Coba Mining — Demo</span></div>
+      <p class="demo-desc" data-i18n="demoDesc">Tanpa wallet, tanpa hadiah: perangkatmu mencoba puzzle SHA-256 sungguhan selama 10 detik. Cuma bukti kerja.</p>
+      <button class="btn-demo" id="demoBtn" data-i18n="demoStart">Coba Mining 10 Detik</button>
+      <div class="demo-live" id="demoLive" hidden>
+        <div class="demo-row"><span class="demo-k" data-i18n="demoHashes">hash dicoba</span><span class="demo-v mono" id="demoAttempts">0</span></div>
+        <div class="demo-row"><span class="demo-k" data-i18n="demoLastHash">hash terakhir dicek</span><span class="demo-v mono" id="demoHash">—</span></div>
+        <div class="demo-row"><span class="demo-k" data-i18n="demoRate">Kecepatan</span><span class="demo-v mono" id="demoRateEl">—</span></div>
+        <div class="demo-bar"><div id="demoBar"></div></div>
+        <div class="demo-status" id="demoStatus">—</div>
+      </div>
+      <div class="demo-result" id="demoResult" hidden></div>
+    </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>SHA-256 &nbsp;·&nbsp; PROOF ACCEPTED &nbsp;·&nbsp; 50 HASH / BLOCK &nbsp;·&nbsp; FREE RIG 100 TH/S &nbsp;·&nbsp; 1,000 HASH / HOUR &nbsp;·&nbsp; FLOOR 4,000 TH/S &nbsp;·&nbsp; </span><span>SHA-256 &nbsp;·&nbsp; PROOF ACCEPTED &nbsp;·&nbsp; 50 HASH / BLOCK &nbsp;·&nbsp; FREE RIG 100 TH/S &nbsp;·&nbsp; 1,000 HASH / HOUR &nbsp;·&nbsp; FLOOR 4,000 TH/S &nbsp;·&nbsp; </span></div></div>
@@ -97,6 +129,11 @@
       <div class="block-next-sub"><span id="stBlockSub"></span></div>
     </div>
     <p class="note"><span data-i18n="emissionNote">Emisi 1.000 HASH/jam dibagi hashrate online. Floor 4.000 TH/s. Blok tiap 10 menit, hadiah 50 HASH.</span></p>
+  </section>
+
+  <section class="chain-strip">
+    <div class="chain-head"><span class="chain-title" data-i18n="chainTitle">Rantai blok</span><span class="chain-note" id="chainNote"></span></div>
+    <div class="chain" id="chainSlots"></div>
   </section>
 
   <section class="mine-band" id="mineCard">
@@ -136,6 +173,25 @@
 
   <section class="card how">
     <h2 data-i18n="howTitle">Cara kerja</h2>
+    <div class="how-guide"><span class="goldi-mini" aria-hidden="true"><svg viewBox="0 0 80 96" role="img" aria-label="Goldi si penambang">
+<defs><linearGradient id="goldiGradMini" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f5c542"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+<rect x="64" y="10" width="5" height="42" rx="2.5" fill="#8a6410" transform="rotate(32 66 31)"/>
+<path d="M54 20 Q66 4 80 18" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"/>
+<rect x="6" y="46" width="9" height="18" rx="4.5" fill="#f5c542" transform="rotate(14 10 55)"/>
+<rect x="65" y="46" width="9" height="18" rx="4.5" fill="#f5c542" transform="rotate(-14 69 55)"/>
+<rect x="24" y="78" width="10" height="9" rx="4" fill="#c8931a"/>
+<rect x="46" y="78" width="10" height="9" rx="4" fill="#c8931a"/>
+<rect x="14" y="30" width="52" height="48" rx="14" fill="url(#goldiGradMini)" stroke="#8a6410" stroke-width="1.5"/>
+<rect x="33" y="24" width="14" height="8" rx="3" fill="#5c4210"/>
+<circle cx="40" cy="21" r="9" fill="rgba(255,248,225,0.25)"/>
+<circle cx="40" cy="21" r="5.5" fill="#fff8e1"/>
+<circle cx="30" cy="50" r="4.5" fill="#231a05"/>
+<circle cx="50" cy="50" r="4.5" fill="#231a05"/>
+<circle cx="31.5" cy="48.5" r="1.5" fill="#fff8e1"/>
+<circle cx="51.5" cy="48.5" r="1.5" fill="#fff8e1"/>
+<path d="M32 59 Q40 65 48 59" fill="none" stroke="#5c4210" stroke-width="2.5" stroke-linecap="round"/>
+<circle class="goldi-core" cx="40" cy="70" r="6.5" fill="#fff3c4"/>
+</svg></span><span data-i18n="howGuide">Ikuti Goldi — 4 langkah saja.</span></div>
     <ol class="steps">
       <li data-i18n="how1">Connect wallet — kamu dapat rig gratis 100 TH/s.</li>
       <li data-i18n="how2">Perangkatmu menyelesaikan puzzle SHA-256 di browser (background worker, ~25% satu core).</li>
@@ -175,6 +231,10 @@
   </footer>
 </div>
 
+<script type="module">
+  import { proofDigest } from "./sha256.js";
+  window.__proofDigest = proofDigest;
+</script>
 <script src="app.js"></script>
 </body>
 </html>
