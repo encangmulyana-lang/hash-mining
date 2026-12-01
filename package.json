@@ -1,0 +1,10 @@
+{
+  "name": "hash-mining",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HASH — BNB device mining (Fase 1). Deploy view of ~/workspace/hash.",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  }
+}
