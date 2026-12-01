@@ -45,6 +45,7 @@
       wrongChain: "Wallet kamu bukan di BNB Chain — klaim butuh BNB Chain.",
       nextProof: "Proof berikutnya dalam", hashesTried: "hash dicoba",
       blockReward: "hadiah 50 HASH/blok", noMiners: "Belum ada miner.",
+      nextBlock: "Blok berikutnya", freeBadge: "RIG GRATIS · 100 TH/s",
       netOk: "Terhubung ke backend", netFail: "Backend tidak terjangkau",
     },
     en: {
@@ -80,6 +81,7 @@
       wrongChain: "Your wallet is not on BNB Chain — claiming needs BNB Chain.",
       nextProof: "Next proof in", hashesTried: "hashes tried",
       blockReward: "50 HASH/block reward", noMiners: "No miners yet.",
+      nextBlock: "Next block", freeBadge: "FREE RIG · 100 TH/s",
       netOk: "Connected to backend", netFail: "Backend unreachable",
     },
     ja: {
@@ -115,6 +117,7 @@
       wrongChain: "ウォレットがBNBチェーンではありません。請求にはBNBチェーンが必要です。",
       nextProof: "次のプルーフまで", hashesTried: "試行ハッシュ数",
       blockReward: "50 HASH/ブロック報酬", noMiners: "マイナーはまだいません。",
+      nextBlock: "次のブロック", freeBadge: "無料リグ · 100 TH/s",
       netOk: "バックエンドに接続済み", netFail: "バックエンドに到達できません",
     },
     zh: {
@@ -150,6 +153,7 @@
       wrongChain: "你的钱包不在 BNB 链上——领取需要 BNB 链。",
       nextProof: "下一个证明还需", hashesTried: "已尝试哈希",
       blockReward: "每区块奖励 50 HASH", noMiners: "暂无矿工。",
+      nextBlock: "下一个区块", freeBadge: "免费矿机 · 100 TH/s",
       netOk: "已连接后端", netFail: "无法连接后端",
     },
     ko: {
@@ -185,6 +189,7 @@
       wrongChain: "지갑이 BNB 체인이 아닙니다. 청구에는 BNB 체인이 필요합니다.",
       nextProof: "다음 증명까지", hashesTried: "시도한 해시",
       blockReward: "블록당 50 HASH 보상", noMiners: "아직 채굴자가 없습니다.",
+      nextBlock: "다음 블록", freeBadge: "무료 리그 · 100 TH/s",
       netOk: "백엔드에 연결됨", netFail: "백엔드에 연결할 수 없음",
     },
   };
@@ -262,6 +267,7 @@
   let myEarnedWei = 0n;
   let waitTimer = null;
   let chainOk = false;
+  let lastBlockAtMs = 0; // dari /api/stats — jam blok mulai saat miner pertama online
 
   function renderStatic() {
     $("hashAddr").textContent = HASH_ADDRESS || t("notDeployed");
@@ -295,6 +301,24 @@
     }
   }
 
+  // Countdown blok berikutnya — blok jatuh 10 menit setelah blok terakhir
+  // (lastBlockAt dari /api/stats); kalau belum pernah ada blok, tampilkan "—".
+  function renderBlockTimer() {
+    const el = $("blockTimer");
+    const bar = $("blockTimerBar");
+    if (!el) return;
+    if (!lastBlockAtMs) {
+      el.textContent = "—";
+      if (bar) bar.style.width = "0%";
+      return;
+    }
+    const remain = Math.max(0, lastBlockAtMs + 600_000 - Date.now());
+    const m = Math.floor(remain / 60000);
+    const s = Math.floor((remain % 60000) / 1000);
+    el.textContent = m + ":" + String(s).padStart(2, "0");
+    if (bar) bar.style.width = Math.min(100, ((Date.now() - lastBlockAtMs) / 600_000) * 100) + "%";
+  }
+
   // ---------------- stats + leaderboard ----------------
   async function refreshStats() {
     try {
@@ -303,6 +327,8 @@
       $("stHashrate").textContent = fmtInt(s.totalHashrate);
       $("stEarned").textContent = fmtHash(BigInt(s.totalEarnedWei || "0"));
       $("stBlocks").textContent = fmtInt(s.blocksMined);
+      lastBlockAtMs = Number(s.lastBlockAt || 0);
+      renderBlockTimer();
       $("netDot").className = "dot";
       $("netStatus").textContent = t("netOk");
       // Visual saja: isi ring gauge hero + kilau angka saat nilai berubah.
@@ -518,6 +544,7 @@
     refreshStats();
     refreshLeaderboard();
     setInterval(refreshStats, 10000);
+    setInterval(renderBlockTimer, 1000);
     setInterval(refreshLeaderboard, 30000);
     setInterval(() => { if (address) refreshMiner(); }, 15000);
   });

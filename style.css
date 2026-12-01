@@ -1,4 +1,4 @@
-/* HASH — Gold Dashboard. Premium, mobile-first, satu kolom, max 520px. Tanpa framework. */
+/* HASH — Gold Dashboard v2. Layout dirombak: hero jadi scene, strip live, band emas full-bleed. Mobile-first, max 520px. Tanpa framework. */
 :root {
   --bg: #0b0a08;
   --surface: #15110a;
@@ -54,6 +54,7 @@ a { color: var(--gold); }
 .wrap > *:nth-child(7) { animation-delay: 0.32s; }
 .wrap > *:nth-child(8) { animation-delay: 0.37s; }
 .wrap > *:nth-child(9) { animation-delay: 0.42s; }
+.wrap > *:nth-child(10) { animation-delay: 0.47s; }
 
 /* Header */
 header {
@@ -122,16 +123,81 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .banner b { color: #fff; letter-spacing: 0.06em; }
 
-/* Hero */
-.hero { padding: 24px 0 10px; text-align: center; }
+/* ============ HERO — scene ============ */
+.hero { padding: 20px 0 6px; text-align: center; }
 .hero h1 {
-  margin: 18px 0 8px; font-size: 30px; line-height: 1.18; letter-spacing: -0.01em;
+  margin: 16px 0 8px; font-size: 31px; line-height: 1.16; letter-spacing: -0.01em;
   background: linear-gradient(180deg, #fff8e1 20%, #f5c542 80%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero p { margin: 0 auto; color: var(--muted); font-size: 15px; max-width: 420px; }
+
+/* Badge rig gratis — stiker emas miring, kilau menyapu. */
+.free-badge {
+  display: inline-block; position: relative; z-index: 2;
+  transform: rotate(-3.5deg);
+  background: var(--gold-grad); color: #231a05;
+  font-weight: 800; font-size: 14px; letter-spacing: 0.1em;
+  padding: 9px 18px; border-radius: 999px;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.5);
+  margin-bottom: -4px;
+  overflow: hidden;
+}
+.free-badge::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 56px;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: translateX(-140px);
+  animation: badgeShine 3.4s ease-in-out infinite;
+}
+@keyframes badgeShine {
+  0%, 55% { transform: translateX(-140px); }
+  90%, 100% { transform: translateX(380px); }
+}
+
+/* Scene: partikel hex naik + HP berisi gauge + pantulan emas. */
+.scene { position: relative; overflow: hidden; padding: 14px 0 4px; }
+.scene::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px;
+  width: 280px; height: 44px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(245, 197, 66, 0.32), transparent 70%);
+  filter: blur(4px); pointer-events: none;
+}
+.particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particles span {
+  position: absolute; bottom: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(245, 197, 66, 0.7);
+  text-shadow: 0 0 8px rgba(245, 197, 66, 0.6);
+  animation: particleRise 10s linear infinite;
+  opacity: 0;
+}
+@keyframes particleRise {
+  0% { transform: translateY(20px); opacity: 0; }
+  12% { opacity: 0.85; }
+  80% { opacity: 0.45; }
+  100% { transform: translateY(-330px); opacity: 0; }
+}
+.phone {
+  position: relative; z-index: 1;
+  width: 250px; margin: 0 auto;
+  background: #0e0c07;
+  border: 2px solid rgba(245, 197, 66, 0.55);
+  border-radius: 36px; padding: 10px;
+  box-shadow: 0 0 44px rgba(245, 197, 66, 0.22), 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.phone-notch {
+  width: 74px; height: 9px; margin: 0 auto 10px;
+  background: #241d11; border-radius: 999px;
+}
+.phone-screen {
+  background: radial-gradient(200px 160px at 50% 0%, rgba(245, 197, 66, 0.1), transparent 75%), #0b0a08;
+  border: 1px solid var(--border-soft); border-radius: 26px;
+  padding: 8px 6px 12px;
+}
+
+/* Status line di dalam layar HP — data nyata dari app.js. */
 .status-line {
-  margin-top: 12px; font-size: 14px; color: var(--muted);
+  margin-top: 6px; font-size: 13px; color: var(--muted);
   display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
 }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block; box-shadow: 0 0 10px rgba(74, 222, 128, 0.9); }
@@ -139,7 +205,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Gauge emas — showpiece hero */
 .gauge-wrap {
-  position: relative; width: 216px; height: 216px; margin: 2px auto 0;
+  position: relative; width: 216px; height: 216px; margin: 0 auto;
 }
 .gauge { width: 216px; height: 216px; display: block; filter: drop-shadow(0 0 20px rgba(245, 197, 66, 0.25)); }
 .gauge-track { fill: none; stroke: #2a2214; stroke-width: 10; }
@@ -185,7 +251,70 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 @keyframes tickerScroll { to { transform: translateX(-50%); } }
 
-/* Kartu */
+/* ============ LIVE STRIP — bukan kartu ============ */
+.live-strip {
+  margin: 18px -16px 0; padding: 18px 16px 20px;
+  border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(245, 197, 66, 0.06), transparent 80%);
+}
+.strip-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.strip-head h2 { margin: 0; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.live-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 12px rgba(245, 197, 66, 0.9);
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+.strip-rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(245, 197, 66, 0.5), transparent); }
+.strip-row { display: grid; grid-template-columns: 1fr 1fr; }
+.strip-stat { padding: 0 4px; }
+.strip-stat + .strip-stat { border-left: 1px solid var(--border-soft); padding-left: 16px; }
+.strip-stat .value, .strip-earned .value {
+  font-weight: 800; color: var(--gold-bright);
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.strip-stat .value { font-size: 28px; }
+.strip-stat .label, .strip-earned .label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px;
+}
+.strip-earned { margin-top: 18px; }
+.strip-earned .value { font-size: 38px; word-break: break-word; }
+@keyframes tickGlow {
+  0% { text-shadow: 0 0 26px rgba(245, 197, 66, 0.95); }
+  100% { text-shadow: 0 0 18px rgba(245, 197, 66, 0.35); }
+}
+.tick { animation: tickGlow 0.9s ease-out; }
+
+/* Countdown blok berikutnya — data nyata dari /api/stats. */
+.block-next { margin-top: 18px; }
+.block-next-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.block-next-label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
+}
+.block-next-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 28px; font-weight: 700; color: var(--gold-bright);
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.4);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.block-next-bar {
+  height: 8px; background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: 5px; overflow: hidden; margin-top: 8px;
+}
+.block-next-bar > div {
+  height: 100%; background: var(--gold-grad); width: 0%;
+  transition: width 1s linear; border-radius: 5px;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.35);
+}
+.block-next-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* ============ KARTU (leaderboard / cara kerja / token) ============ */
 .card {
   background: linear-gradient(180deg, var(--surface) 0%, #120e08 100%);
   border: 1px solid var(--border);
@@ -204,27 +333,45 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .small { font-size: 13px; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
 
-/* Statistik — angka emas bercahaya */
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stat {
-  background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px;
+/* Mining band — pita emas full-bleed, teks gelap. */
+.mine-band {
+  position: relative; overflow: hidden;
+  margin: 22px -16px 0; padding: 24px 16px 26px;
+  background: linear-gradient(160deg, #ffe9a8 0%, #f5c542 45%, #f59e0b 100%);
+  color: #231a05;
 }
-.stat.wide { grid-column: span 2; }
-.stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.stat .value {
-  font-size: 26px; font-weight: 800; margin-top: 4px; word-break: break-word;
-  color: var(--gold-bright);
-  text-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
-  font-variant-numeric: tabular-nums; line-height: 1.1;
+.mine-band > * { position: relative; z-index: 1; }
+.mine-band::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: bandSweep 5s ease-in-out infinite;
 }
-.stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-@keyframes tickGlow {
-  0% { text-shadow: 0 0 26px rgba(245, 197, 66, 0.95); }
-  100% { text-shadow: 0 0 18px rgba(245, 197, 66, 0.35); }
+@keyframes bandSweep {
+  0%, 45% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
 }
-.tick { animation: tickGlow 0.9s ease-out; }
+.mine-band h2 { margin: 0 0 10px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.band-hint { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #4a3505; }
+.band-note { font-size: 13px; color: rgba(35, 26, 5, 0.72); margin: 10px 0 0; }
+.mine-band .btn-primary {
+  background: #1c1408; color: #ffe9a8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: none;
+}
+.mine-band .btn-ghost {
+  background: transparent; color: #231a05;
+  border-color: rgba(35, 26, 5, 0.55);
+}
+.mine-band .kv { border-bottom: 1px solid rgba(35, 26, 5, 0.18); }
+.mine-band .kv .k { color: rgba(35, 26, 5, 0.68); }
+.mine-band .kv .v { color: #231a05; }
+.mine-band .progress { background: rgba(35, 26, 5, 0.14); border: 1px solid rgba(35, 26, 5, 0.2); }
+.mine-band .progress > div { background: #1c1408; box-shadow: none; }
+.mine-band .error { color: #7f1d1d; }
+.mine-band .ok { color: #14532d; }
 
-/* Mining */
+/* Mining — baris kv (dipakai juga di band emas). */
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 15px; }
 .kv:last-child { border-bottom: 0; }
 .kv .k { color: var(--muted); }
@@ -238,36 +385,39 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .error { color: var(--danger); font-size: 14px; margin: 8px 0 0; }
 .ok { color: var(--gold-bright); font-size: 14px; margin: 8px 0 0; }
 
-/* Leaderboard */
+/* Leaderboard — podium emas/perak/perunggu. */
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 td, th { padding: 8px 4px; border-bottom: 1px solid var(--border-soft); text-align: left; }
 td:last-child, th:last-child { text-align: right; }
 th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 tr:last-child td { border-bottom: 0; }
-tbody tr:first-child td:first-child { color: var(--gold); font-weight: 800; }
+tbody tr:nth-child(1) td:first-child { color: var(--gold); font-weight: 800; }
+tbody tr:nth-child(2) td:first-child { color: #d8d2c4; font-weight: 800; }
+tbody tr:nth-child(3) td:first-child { color: #cd8f52; font-weight: 800; }
+tbody td[colspan="3"] { text-align: center; }
 
-/* Langkah — nomor emas */
+/* Langkah — angka hantu emas besar. */
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li {
-  position: relative; margin-bottom: 14px; padding-left: 46px; min-height: 34px;
+  position: relative; margin-bottom: 16px; padding-left: 58px; min-height: 46px;
   display: flex; align-items: flex-start;
 }
 .steps li::before {
-  counter-increment: step; content: counter(step);
-  position: absolute; left: 0; top: 0;
-  width: 34px; height: 34px; border-radius: 50%;
-  background: var(--gold-grad); color: #231a05;
-  font-weight: 800; font-size: 15px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 14px rgba(245, 197, 66, 0.35);
+  counter-increment: step; content: counter(step, decimal-leading-zero);
+  position: absolute; left: 0; top: -4px;
+  width: 48px; height: 48px;
+  font-size: 40px; font-weight: 800; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 197, 66, 0.6);
+  display: flex; align-items: flex-start; justify-content: flex-start;
 }
 .steps li::after {
-  content: ""; position: absolute; left: 16px; top: 36px; bottom: -12px;
+  content: ""; position: absolute; left: 22px; top: 48px; bottom: -14px;
   width: 2px; background: linear-gradient(180deg, rgba(245, 197, 66, 0.5), transparent);
 }
 .steps li:last-child::after { display: none; }
 
-/* Alokasi — bar emas visual */
+/* Alokasi — bar bertumpuk + legenda. */
 .alloc { font-size: 14px; }
 .alloc .kv { font-size: 14px; border-bottom: 0; padding-bottom: 2px; }
 .alloc-row { margin-bottom: 12px; }
@@ -280,7 +430,20 @@ tbody tr:first-child td:first-child { color: var(--gold); font-weight: 800; }
   height: 100%; background: var(--gold-grad); border-radius: 5px;
   box-shadow: 0 0 10px rgba(245, 197, 66, 0.35);
 }
-.alloc-row:first-child .bar-fill { background: linear-gradient(90deg, #ffe9a8, #f5c542); }
+.stack-bar {
+  display: flex; height: 14px; margin: 16px 0 6px;
+  border: 1px solid var(--border-soft); border-radius: 7px; overflow: hidden;
+}
+.stack-bar > div { height: 100%; }
+.alloc-legend { font-size: 14px; }
+.legend-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 0; border-bottom: 1px solid var(--border-soft);
+}
+.legend-item:last-child { border-bottom: 0; }
+.legend-item .sw { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.legend-item .legend-label { flex: 1; color: var(--muted); }
+.legend-item b { color: var(--gold-bright); font-variant-numeric: tabular-nums; }
 
 footer { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
 

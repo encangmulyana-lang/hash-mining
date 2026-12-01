@@ -31,48 +31,80 @@
   <div class="banner"><b data-i18n="previewTag">PREVIEW</b> — <span data-i18n="previewText">Mining belum dibuka untuk publik. Halaman ini hanya untuk peninjauan.</span></div>
 
   <section class="hero">
-    <div class="gauge-wrap" aria-hidden="true">
-      <svg class="gauge" viewBox="0 0 200 200" role="img" aria-label="Hashrate gauge">
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffe9a8"/>
-            <stop offset="45%" stop-color="#f5c542"/>
-            <stop offset="100%" stop-color="#f59e0b"/>
-          </linearGradient>
-        </defs>
-        <circle class="gauge-track" cx="100" cy="100" r="84"/>
-        <circle class="gauge-arc" id="gaugeArc" cx="100" cy="100" r="84"/>
-        <g class="gauge-spin"><circle class="gauge-comet" cx="100" cy="100" r="84"/></g>
-      </svg>
-      <div class="gauge-center">
-        <div class="gauge-num" id="stHashrate">—</div>
-        <div class="gauge-unit">TH/s</div>
-        <div class="gauge-label" data-i18n="stHashrate">Hashrate online</div>
+    <div class="free-badge" data-i18n="freeBadge">RIG GRATIS · 100 TH/s</div>
+    <div class="scene" aria-hidden="true">
+      <div class="particles">
+        <span style="left:6%;  animation-duration:9s;  animation-delay:-1s;  font-size:13px;">A3</span>
+        <span style="left:14%; animation-duration:12s; animation-delay:-7s;  font-size:11px;">F9</span>
+        <span style="left:22%; animation-duration:8s;  animation-delay:-3s;  font-size:15px;">0B</span>
+        <span style="left:31%; animation-duration:11s; animation-delay:-9s;  font-size:12px;">7E</span>
+        <span style="left:38%; animation-duration:9.5s;animation-delay:-5s;  font-size:14px;">C4</span>
+        <span style="left:47%; animation-duration:13s; animation-delay:-2s;  font-size:11px;">1D</span>
+        <span style="left:55%; animation-duration:8.5s;animation-delay:-8s;  font-size:16px;">88</span>
+        <span style="left:63%; animation-duration:10s; animation-delay:-4s;  font-size:12px;">3F</span>
+        <span style="left:70%; animation-duration:12.5s;animation-delay:-10s;font-size:13px;">E2</span>
+        <span style="left:78%; animation-duration:9s;  animation-delay:-6s;  font-size:11px;">5A</span>
+        <span style="left:85%; animation-duration:11s; animation-delay:-1.5s;font-size:15px;">9C</span>
+        <span style="left:92%; animation-duration:8s;  animation-delay:-11s; font-size:12px;">6B</span>
+        <span style="left:27%; animation-duration:10.5s;animation-delay:-12s;font-size:10px;">D0</span>
+        <span style="left:68%; animation-duration:9.8s;animation-delay:-0.5s;font-size:10px;">42</span>
+      </div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 200" role="img" aria-label="Hashrate gauge">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe9a8"/>
+                  <stop offset="45%" stop-color="#f5c542"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-track" cx="100" cy="100" r="84"/>
+              <circle class="gauge-arc" id="gaugeArc" cx="100" cy="100" r="84"/>
+              <g class="gauge-spin"><circle class="gauge-comet" cx="100" cy="100" r="84"/></g>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-num" id="stHashrate">—</div>
+              <div class="gauge-unit">TH/s</div>
+              <div class="gauge-label" data-i18n="stHashrate">Hashrate online</div>
+            </div>
+          </div>
+          <div class="status-line"><span class="dot" id="netDot"></span><span id="netStatus">—</span></div>
+        </div>
       </div>
     </div>
     <h1 data-i18n="heroTitle">Mining dari perangkatmu. Dibayar HASH.</h1>
     <p data-i18n="heroSub">HP atau laptop biasa ikut: perangkat membuktikan kerja (puzzle SHA-256 di browser), dibayar mHASH yang bisa diklaim on-chain. Bukan staking — bayar kerja.</p>
-    <div class="status-line"><span class="dot" id="netDot"></span><span id="netStatus">—</span></div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>SHA-256 &nbsp;·&nbsp; PROOF ACCEPTED &nbsp;·&nbsp; 50 HASH / BLOCK &nbsp;·&nbsp; FREE RIG 100 TH/S &nbsp;·&nbsp; 1,000 HASH / HOUR &nbsp;·&nbsp; FLOOR 4,000 TH/S &nbsp;·&nbsp; </span><span>SHA-256 &nbsp;·&nbsp; PROOF ACCEPTED &nbsp;·&nbsp; 50 HASH / BLOCK &nbsp;·&nbsp; FREE RIG 100 TH/S &nbsp;·&nbsp; 1,000 HASH / HOUR &nbsp;·&nbsp; FLOOR 4,000 TH/S &nbsp;·&nbsp; </span></div></div>
 
-  <section class="card">
-    <h2 data-i18n="liveTitle">Live</h2>
-    <div class="stats">
-      <div class="stat"><div class="label" data-i18n="stMiners">Miner online</div><div class="value" id="stMiners">—</div></div>
-      <div class="stat"><div class="label" data-i18n="stEarned">Total mHASH ditambang</div><div class="value" id="stEarned">—</div></div>
-      <div class="stat wide"><div class="label" data-i18n="stBlocks">Blok</div><div class="value" id="stBlocks">—</div><div class="sub" id="stBlockSub"></div></div>
+  <section class="live-strip">
+    <div class="strip-head"><span class="live-dot"></span><h2 data-i18n="liveTitle">Live</h2><span class="strip-rule"></span></div>
+    <div class="strip-row">
+      <div class="strip-stat"><div class="value" id="stMiners">—</div><div class="label" data-i18n="stMiners">Miner online</div></div>
+      <div class="strip-stat"><div class="value" id="stBlocks">—</div><div class="label" data-i18n="stBlocks">Blok</div></div>
+    </div>
+    <div class="strip-earned">
+      <div class="label" data-i18n="stEarned">Total mHASH ditambang</div>
+      <div class="value" id="stEarned">—</div>
+    </div>
+    <div class="block-next">
+      <div class="block-next-head"><span class="block-next-label" data-i18n="nextBlock">Blok berikutnya</span><span class="block-next-time" id="blockTimer">—</span></div>
+      <div class="block-next-bar"><div id="blockTimerBar"></div></div>
+      <div class="block-next-sub"><span id="stBlockSub"></span></div>
     </div>
     <p class="note"><span data-i18n="emissionNote">Emisi 1.000 HASH/jam dibagi hashrate online. Floor 4.000 TH/s. Blok tiap 10 menit, hadiah 50 HASH.</span></p>
   </section>
 
-  <section class="card" id="mineCard">
+  <section class="mine-band" id="mineCard">
     <h2 data-i18n="mineTitle">Mining</h2>
     <div id="noWallet">
-      <p class="muted" data-i18n="connectHint">Connect wallet untuk mulai mining dengan rig gratis 100 TH/s.</p>
+      <p class="band-hint" data-i18n="connectHint">Connect wallet untuk mulai mining dengan rig gratis 100 TH/s.</p>
       <button class="btn-primary" id="connectBtn2" data-i18n="connect">Connect Wallet</button>
-      <p class="note" data-i18n="walletNote">Butuh wallet browser (MetaMask / Bitget Wallet / Binance Wallet) di BNB Chain.</p>
+      <p class="band-note" data-i18n="walletNote">Butuh wallet browser (MetaMask / Bitget Wallet / Binance Wallet) di BNB Chain.</p>
     </div>
     <div id="hasWallet" style="display:none">
       <div class="kv"><span class="k" data-i18n="wallet">Wallet</span><span class="v mono" id="myAddr">—</span></div>
@@ -83,14 +115,14 @@
       <div class="kv"><span class="k" data-i18n="myEarned">Penghasilan (mHASH)</span><span class="v" id="myEarned">—</span></div>
       <div class="kv"><span class="k" data-i18n="myClaimed">Sudah diklaim on-chain</span><span class="v" id="myClaimed">—</span></div>
       <div class="progress"><div id="mineBar"></div></div>
-      <p class="note" id="mineNote">—</p>
+      <p class="band-note" id="mineNote">—</p>
       <p class="error" id="mineError" style="display:none"></p>
       <p class="ok" id="mineOk" style="display:none"></p>
       <div style="height:12px"></div>
       <button class="btn-primary" id="mineBtn" data-i18n="startMining">Mulai Mining</button>
       <div style="height:10px"></div>
       <button class="btn-ghost" id="claimBtn" data-i18n="claim">Klaim mHASH</button>
-      <p class="note" id="claimNote"></p>
+      <p class="band-note" id="claimNote"></p>
     </div>
   </section>
 
@@ -102,7 +134,7 @@
     </table>
   </section>
 
-  <section class="card">
+  <section class="card how">
     <h2 data-i18n="howTitle">Cara kerja</h2>
     <ol class="steps">
       <li data-i18n="how1">Connect wallet — kamu dapat rig gratis 100 TH/s.</li>
@@ -120,29 +152,16 @@
         <div class="kv"><span class="k" data-i18n="tSupply">Supply tetap</span><span class="v">100.000.000 HASH</span></div>
         <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
       </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tMiner">Miner (device mining)</span><span class="v">40%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:40%"></div></div>
+      <div class="stack-bar" aria-hidden="true">
+        <div style="width:40%; background:#ffe9a8"></div><div style="width:20%; background:#f5c542"></div><div style="width:15%; background:#f59e0b"></div><div style="width:10%; background:#c8931a"></div><div style="width:10%; background:#8a6410"></div><div style="width:5%; background:#5c4210"></div>
       </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tLiq">Liquidity</span><span class="v">20%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:20%"></div></div>
-      </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tMkt">Marketing &amp; kemitraan</span><span class="v">15%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:15%"></div></div>
-      </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tStake">Staking rewards</span><span class="v">10%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:10%"></div></div>
-      </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tSale">Early sale (Fase 2)</span><span class="v">10%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:10%"></div></div>
-      </div>
-      <div class="alloc-row">
-        <div class="kv"><span class="k" data-i18n="tEco">Ecosystem / hibah</span><span class="v">5%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:5%"></div></div>
+      <div class="alloc-legend">
+        <div class="legend-item"><span class="sw" style="background:#ffe9a8"></span><span class="legend-label" data-i18n="tMiner">Miner (device mining)</span><b>40%</b></div>
+        <div class="legend-item"><span class="sw" style="background:#f5c542"></span><span class="legend-label" data-i18n="tLiq">Liquidity</span><b>20%</b></div>
+        <div class="legend-item"><span class="sw" style="background:#f59e0b"></span><span class="legend-label" data-i18n="tMkt">Marketing &amp; kemitraan</span><b>15%</b></div>
+        <div class="legend-item"><span class="sw" style="background:#c8931a"></span><span class="legend-label" data-i18n="tStake">Staking rewards</span><b>10%</b></div>
+        <div class="legend-item"><span class="sw" style="background:#8a6410"></span><span class="legend-label" data-i18n="tSale">Early sale (Fase 2)</span><b>10%</b></div>
+        <div class="legend-item"><span class="sw" style="background:#5c4210"></span><span class="legend-label" data-i18n="tEco">Ecosystem / hibah</span><b>5%</b></div>
       </div>
     </div>
     <h3 data-i18n="contracts">Kontrak (BSC)</h3>
