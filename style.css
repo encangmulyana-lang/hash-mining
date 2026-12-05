@@ -83,6 +83,18 @@ select.lang {
   border: 1px solid var(--border); border-radius: 10px;
   padding: 8px 6px; font-size: 14px;
 }
+.x-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(245, 197, 66, 0.06); color: var(--gold-bright);
+  border: 1px solid rgba(245, 197, 66, 0.45); border-radius: 10px;
+  padding: 8px 10px; min-height: 36px; box-sizing: border-box;
+  font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.x-link .x-logo { font-size: 15px; line-height: 1; }
+@media (max-width: 420px) {
+  .x-link .x-handle { display: none; }
+  .x-link { padding: 8px 9px; }
+}
 
 /* Tombol */
 button {
@@ -113,6 +125,15 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .header-in { gap: 8px; }
 }
 .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); width: 100%; }
+
+/* Header rapat di HP kecil supaya logo + X + bahasa + Connect muat 375px */
+@media (max-width: 420px) {
+  .header-in { padding: 10px 12px; gap: 6px; }
+  .logo { font-size: 17px; padding: 2px 7px; letter-spacing: 0.06em; }
+  select.lang { padding: 8px 4px; font-size: 13px; }
+  .x-link { padding: 8px; min-height: 32px; }
+  .btn-small { padding: 8px 10px; font-size: 13px; }
+}
 
 /* Banner preview */
 .banner {
@@ -446,6 +467,8 @@ tbody td[colspan="3"] { text-align: center; }
 .legend-item b { color: var(--gold-bright); font-variant-numeric: tabular-nums; }
 
 footer { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+.footer-x { margin-top: 8px; }
+.footer-x a { color: var(--gold-bright); font-weight: 700; text-decoration: none; }
 
 /* ============ GOLDI — karakter miner emas (SVG murni) ============ */
 .goldi {
