@@ -13,8 +13,7 @@
   // ---------------- i18n ----------------
   const STR = {
     id: {
-      connect: "Connect Wallet", previewTag: "PREVIEW",
-      previewText: "Mining belum dibuka untuk publik. Halaman ini hanya untuk peninjauan.",
+      connect: "Connect Wallet",
       heroTitle: "Mining dari perangkatmu. Dibayar Agent Hash.",
       heroSub: "HP atau laptop biasa ikut: perangkat membuktikan kerja (puzzle SHA-256 di browser), dibayar mHASH yang bisa diklaim on-chain. Bukan staking — bayar kerja.",
       liveTitle: "Live", stMiners: "Miner online", stHashrate: "Hashrate online",
@@ -58,8 +57,7 @@
       howGuide: "Ikuti Goldi — 4 langkah saja.",
     },
     en: {
-      connect: "Connect Wallet", previewTag: "PREVIEW",
-      previewText: "Mining is not open to the public yet. This page is for review only.",
+      connect: "Connect Wallet",
       heroTitle: "Mine from your own device. Get paid in Agent Hash.",
       heroSub: "Any phone or laptop can join: your device proves work (a SHA-256 puzzle in the browser) and earns mHASH you can claim on-chain. Not staking — pay for work.",
       liveTitle: "Live", stMiners: "Miners online", stHashrate: "Online hashrate",
@@ -103,8 +101,7 @@
       howGuide: "Follow Goldi — just 4 steps.",
     },
     ja: {
-      connect: "ウォレット接続", previewTag: "プレビュー",
-      previewText: "マイニングはまだ一般公開されていません。このページは確認用です。",
+      connect: "ウォレット接続",
       heroTitle: "自分のデバイスでマイニング。Agent Hashで報酬。",
       heroSub: "スマホやノートPCで参加可能。デバイスが作業を証明（ブラウザ内のSHA-256パズル）し、オンチェーンで請求できるmHASHを獲得。ステーキングではなく、作業への報酬。",
       liveTitle: "ライブ", stMiners: "オンラインマイナー", stHashrate: "オンラインハッシュレート",
@@ -148,8 +145,7 @@
       howGuide: "ゴールディについてきて — 4ステップだけ。",
     },
     zh: {
-      connect: "连接钱包", previewTag: "预览",
-      previewText: "挖矿尚未向公众开放。本页仅供预览。",
+      connect: "连接钱包",
       heroTitle: "用你自己的设备挖矿，赚取 Agent Hash。",
       heroSub: "任何手机或笔记本电脑都可以参与：设备通过证明工作（浏览器内的 SHA-256 谜题）赚取 mHASH，可在链上领取。不是质押——按工作付费。",
       liveTitle: "实时", stMiners: "在线矿工", stHashrate: "在线算力",
@@ -193,8 +189,7 @@
       howGuide: "跟着 Goldi 走——只需 4 步。",
     },
     ko: {
-      connect: "지갑 연결", previewTag: "미리보기",
-      previewText: "채굴은 아직 일반에 공개되지 않았습니다. 이 페이지는 검토용입니다.",
+      connect: "지갑 연결",
       heroTitle: "내 기기로 채굴하고 Agent Hash로 받으세요.",
       heroSub: "휴대폰이나 노트북으로 참여할 수 있습니다. 기기가 작업 증명(브라우저 내 SHA-256 퍼즐)을 수행하면 온체인에서 청구 가능한 mHASH를 얻습니다. 스테이킹이 아니라 작업에 대한 보상입니다.",
       liveTitle: "실시간", stMiners: "온라인 채굴자", stHashrate: "온라인 해시레이트",
